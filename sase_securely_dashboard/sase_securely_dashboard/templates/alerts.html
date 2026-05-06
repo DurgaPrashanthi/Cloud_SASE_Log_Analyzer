@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Security Alerts</h2>
+<p>
+  Showing logs where severity is <strong>High</strong> or <strong>Critical</strong>,
+  or the action is <strong>blocked</strong>.
+</p>
+
+<table>
+  <tr>
+    <th>ID</th>
+    <th>Source IP</th>
+    <th>Destination IP</th>
+    <th>App</th>
+    <th>Action</th>
+    <th>Severity</th>
+    <th>Timestamp</th>
+  </tr>
+  {% for log in alerts %}
+  <tr>
+    <td>{{ log.id }}</td>
+    <td>{{ log.src_ip }}</td>
+    <td>{{ log.dest_ip }}</td>
+    <td>{{ log.app }}</td>
+    <td>{{ log.action }}</td>
+    <td>{{ log.severity }}</td>
+    <td>{{ log.timestamp }}</td>
+  </tr>
+  {% endfor %}
+</table>
+{% endblock %}.

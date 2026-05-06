@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Firewall / SASE Logs</h2>
+
+<h3>Upload Log CSV</h3>
+<p>Expected CSV headers: <strong>src_ip, dest_ip, app, action, severity, timestamp</strong></p>
+
+<form method="post" enctype="multipart/form-data">
+  <input type="file" name="logfile" accept=".csv" required>
+  <button type="submit">Upload Logs</button>
+</form>
+
+<h3>Recent Logs</h3>
+<table>
+  <tr>
+    <th>ID</th>
+    <th>Source IP</th>
+    <th>Destination IP</th>
+    <th>App</th>
+    <th>Action</th>
+    <th>Severity</th>
+    <th>Timestamp</th>
+  </tr>
+  {% for log in logs %}
+  <tr>
+    <td>{{ log.id }}</td>
+    <td>{{ log.src_ip }}</td>
+    <td>{{ log.dest_ip }}</td>
+    <td>{{ log.app }}</td>
+    <td>{{ log.action }}</td>
+    <td>{{ log.severity }}</td>
+    <td>{{ log.timestamp }}</td>
+  </tr>
+  {% endfor %}
+</table>
+{% endblock %}

@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Security Policies</h2>
+
+<h3>Add New Policy</h3>
+<form method="post">
+  <label>Policy Name</label>
+  <input type="text" name="name" required>
+
+  <label>Description</label>
+  <textarea name="description" rows="3"></textarea>
+
+  <label>Severity</label>
+  <select name="severity">
+    <option value="low">Low</option>
+    <option value="medium" selected>Medium</option>
+    <option value="high">High</option>
+    <option value="critical">Critical</option>
+  </select>
+
+  <button type="submit">Save Policy</button>
+</form>
+
+<h3>Existing Policies</h3>
+<table>
+  <tr>
+    <th>ID</th>
+    <th>Name</th>
+    <th>Description</th>
+    <th>Severity</th>
+  </tr>
+  {% for p in policies %}
+  <tr>
+    <td>{{ p.id }}</td>
+    <td>{{ p.name }}</td>
+    <td>{{ p.description }}</td>
+    <td><span class="badge {{ p.severity }}">{{ p.severity|capitalize }}</span></td>
+  </tr>
+  {% endfor %}
+</table>
+{% endblock %}
